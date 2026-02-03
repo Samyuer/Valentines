@@ -1,0 +1,226 @@
+body {
+    background-color: pink;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+.heart {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    margin: 50px auto;
+    rotate: 45deg;
+    background-color: red;
+    
+}
+.heart::before, 
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background-color: red;
+    border-radius: 50%;
+}
+.heart::before {
+    top: -45px;
+    left: 0;
+}
+.heart::after {
+    top: 0;
+    left: -50px
+}
+.heart:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s;
+    
+    
+}
+
+/*these are the buttons and question styles*/
+#love{
+    font-size: 40px;
+    color: rgb(251, 87, 153);
+    margin-top: 20px;
+}
+.love:hover {
+    transform: scale(1.2);
+    transition: transform 0.3s;
+}
+.images {
+  border: 2px solid pink;
+  padding: 10px;
+  margin: 10px;
+
+}
+.images img:hover {
+  transform: rotate(-5deg);
+  
+}
+.letter {
+  background: position 7%; 
+  border: 2px solid rgb(243, 129, 180); /* A nice green border */
+  padding: 100px;             /* Space inside the box (between text and border) */
+  margin: 100px;  
+  width: 600px;            /* Space outside the box (pushed away from other items) */
+  border-radius: 50px;        /* Softens the corners */
+  background-color: #ead55e; /* Adds a light fill inside the box */
+  margin: 100px auto;
+}
+#buttons {
+
+    text-align: center;
+    
+}
+#question {
+    color: black;
+    text-align: center;
+    font-size: 50px;
+}
+#yes, #no {
+    font-size: 30px;
+    padding: 10px 20px;
+    margin: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    
+}
+
+
+/*these are the buttons and question styles*/
+
+/* floating hearts */
+#heartContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* So the hearts don't block clicks */
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff4d4d;
+  transform: rotate(-45deg);
+  animation: floatUp 2s ease-out forwards;
+}
+
+/* Creating the heart shape using pseudo-elements */
+.floating-heart::before,
+.floating-heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff4d4d;
+  border-radius: 50%;
+}
+.floating-heart::before { top: -10px; left: 0; }
+.floating-heart::after { top: 0; left: 10px; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(-45deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(-45deg) scale(1.5);
+    opacity: 0;
+  }
+}
+
+#message {
+    text-align: center;
+    font-size: 40px;
+    color: rgb(238, 10, 196);
+    margin-top: 20px;
+}
+
+/* frogs styles */
+:root {
+  --frog-green: #4CAF50;
+  --frog-dark: #388E3C;
+  --frog-blush: #FF8A80;
+}
+
+.frog {
+  position: relative;
+  width: 200px;
+  height: 150px;
+  margin: 50px auto;
+}
+
+/* The bulging eye sockets */
+.eye-socket {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: var(--frog-green);
+  border-radius: 50%;
+  top: 10px;
+  z-index: 1;
+}
+.eye-socket.left { left: 30px; }
+.eye-socket.right { right: 30px; }
+
+/* The actual pupils */
+.pupil {
+  position: absolute;
+  width: 25px;
+  height: 30px;
+  background: #000;
+  border-radius: 50%;
+  top: 10px;
+  left: 17px;
+}
+
+/* The main head/body */
+.body {
+  position: absolute;
+  bottom: 0;
+  width: 180px;
+  height: 100px;
+  background: var(--frog-green);
+  border-radius: 50% 50% 40% 40%;
+  left: 10px;
+  z-index: 2;
+  overflow: hidden; /* Keeps the mouth inside the body */
+}
+
+/* A simple happy mouth */
+.mouth {
+  position: absolute;
+  width: 80px;
+  height: 40px;
+  border-bottom: 4px solid var(--frog-dark);
+  border-radius: 50%;
+  bottom: 25px;
+  left: 50px;
+}
+
+/* Cute rosy cheeks */
+.blush {
+  position: absolute;
+  width: 20px;
+  height: 10px;
+  background: var(--frog-blush);
+  border-radius: 50%;
+  opacity: 0.6;
+  bottom: 40px;
+}
+.blush.left { left: 25px; }
+.blush.right { right: 25px; }
+
+/* photo size */
+.images img {
+
+    width: 300px;
+    /*display: heart;*/
+    margin: 10px auto;
+}
+.images img {
+   float: left;
+}
